@@ -1,0 +1,25 @@
+# 설치되는 것, 만들어지는 것
+node_modules/
+build/
+build-thumb/
+out/
+work/
+prox/
+__pycache__/
+*.log
+*.mp4
+*.wav
+br.txt
+fz.txt
+st*/
+/ep4/*.jpg
+# 비밀 정보
+.env*
+*.pem
+*.key
+# 공개 저장소에 올리지 않는 자료(원본 영상, 목소리, 기사와 방송 사진, 책 표지, 작업 메모)
+/ep4/public/clips/
+/ep4/public/scene.png
+/ep4/public/cover.jpg
+/ep4/public/a/*.jpg
+/private/

@@ -1,1 +1,38 @@
 # happynian_leader
+
+이나모리 가즈오를 통해 깨달은 것 시리즈의 쇼츠 제작 프로젝트입니다. 세로 1080x1920, 30fps, [Remotion](https://www.remotion.dev/)으로 만듭니다.
+
+## 폴더
+
+| 위치 | 내용 |
+|---|---|
+| `ep4/` | 4편 「재난은 기꺼이, 행운은 겸허하게」 |
+| `ep4/edl.json` | 컷과 자막(시각은 녹취록 기준 초). `prep/gen.py`가 만든다 |
+| `ep4/src/index.jsx`, `deco.jsx` | 화면 틀, 자막, 이름표, 마무리 |
+| `ep4/src/art.jsx` | 4편의 그림(댓글, 검은 돌, 기사, 책 구절, 빛) |
+| `ep4/src/thumb.jsx`, `thumb.json` | 썸네일 |
+| `ep4/prep/` | 컷표, 얼굴 위치, 그림 자료, 받아쓰기 확인용 파이썬 |
+
+## 만들기
+
+`ep4/`에서 실행합니다. 컷을 고칠 때는 `prep/gen.py`를 고친 뒤 `python3 prep/gen.py`를 돌립니다.
+
+```
+npm install
+npx remotion bundle src/index.jsx --out-dir build
+npx remotion render build Leader out/hq.mp4 --codec=h264 --crf=17
+npx remotion bundle src/thumb.jsx --out-dir build-thumb
+npx remotion still build-thumb T out/thumb.png --props=thumb.json
+```
+
+## 저장소에 없는 자료
+
+공개 저장소라서 아래 자료는 넣지 않았습니다. 이 자료가 `ep4/public/`에 있어야 영상이 만들어집니다.
+
+- 강의 원본, 잘라 낸 컷(`clips/`), 목소리(`voice.wav`), 썸네일 장면(`scene.png`)
+- 기사와 방송 사진(`a/*.jpg`), 책 표지(`cover.jpg`)
+- 제작 메모와 완성 영상
+
+이나모리 가즈오 사진 출처: [Kazuo Inamori 2011 Heritage Day](https://commons.wikimedia.org/wiki/File:Kazuo_Inamori_2011_Heritage_Day_HD2011-71.JPG), Science History Institute, Conrad Erb, CC BY-SA 3.0
+
+글꼴: [Pretendard](https://github.com/orioncactus/pretendard), SIL Open Font License 1.1
