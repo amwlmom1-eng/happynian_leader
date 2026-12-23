@@ -6,7 +6,8 @@
 
 | 위치 | 내용 |
 |---|---|
-| `ep4/` | 4편 「재난은 기꺼이, 행운은 겸허하게」 |
+| `ep4/` | 4편 「재난은 기꺼이, 행운은 겸허하게」 첫 구성 |
+| `ep4-v2/` | 4편 조회수 구성판. 제목이 끝까지 떠 있고, 가장 아픈 장면으로 열고, 제목의 답은 끝에 둔다 |
 | `ep4/edl.json` | 컷과 자막(시각은 녹취록 기준 초). `prep/gen.py`가 만든다 |
 | `ep4/src/index.jsx`, `deco.jsx` | 화면 틀, 자막, 이름표, 마무리 |
 | `ep4/src/art.jsx` | 4편의 그림(댓글, 검은 돌, 기사, 책 구절, 빛) |
@@ -15,7 +16,7 @@
 
 ## 만들기
 
-`ep4/`에서 실행합니다. 컷을 고칠 때는 `prep/gen.py`를 고친 뒤 `python3 prep/gen.py`를 돌립니다.
+`ep4/` 또는 `ep4-v2/`에서 실행합니다. 컷을 고칠 때는 `prep/gen.py`를 고친 뒤 `python3 prep/gen.py`를 돌립니다.
 
 ```
 npm install
@@ -27,7 +28,7 @@ npx remotion still build-thumb T out/thumb.png --props=thumb.json
 
 ## 저장소에 없는 자료
 
-공개 저장소라서 아래 자료는 넣지 않았습니다. 이 자료가 `ep4/public/`에 있어야 영상이 만들어집니다.
+공개 저장소라서 아래 자료는 넣지 않았습니다. 이 자료가 각 폴더의 `public/`에 있어야 영상이 만들어집니다.
 
 - 강의 원본, 잘라 낸 컷(`clips/`), 목소리(`voice.wav`), 썸네일 장면(`scene.png`)
 - 기사와 방송 사진(`a/*.jpg`), 책 표지(`cover.jpg`)
