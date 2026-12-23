@@ -30,4 +30,4 @@ CAP=[(1886.36,1887.95,'내가 정말\n사랑하던'),(1888.0,1889.3,'# 내 블�
 (2533.08,2534.72,'아 이분을\n# {만나려고}'),(2534.78,2536.38,'이런 영겁의\n시간을 거쳤나'),
 (2637.2,2638.6,'어떻게 하면'),(2638.68,2639.98,'# {올바른 마음}을\n가지는지'),(2640.0,2640.9,'그런 것들을'),(2640.93,2642.25,'본격적으로\n# 배우기 시작한\n거예요'),
 (892.05,893.8,'돌이켜서\n생각해 보니까'),(893.85,895.6,'그런 현실적인\n# 어려움이'),(895.68,897.6,'나의\n## {원동력}이\n될 수도 있구나')]
-json.dump({'ending':'# 재난은 기꺼이\n# 행운은 {겸허하게}\n- 이나모리 가즈오를 통해 깨달은 것','endHold':1.2,'fps':30,'speed':V,'offset':OFF,'brand':'#FF7AC0,#B48CFF','deco':{'title':{'tag':'이나모리 가즈오 시리즈 4','lines':['악플 만 개 받은 미용사가','그래도 {무너지지 않은 이유}']},'endBook':True},'segments':seg,'captions':[list(c) for c in CAP]},open(D+'/../edl.json','w'),ensure_ascii=False,indent=1)
+json.dump({'ending':'# 재난은 기꺼이\n# 행운은 {겸허하게}\n- 이나모리 가즈오를 통해 깨달은 것','endHold':1.2,'fps':30,'speed':V,'offset':OFF,'brand':'#FF7AC0,#B48CFF','deco':{'title':{'tag':'이나모리 가즈오 시리즈 4','lines':['악플 만 개보다','더 {무서운 것}']},'endBook':True},'segments':seg,'captions':[list(c) for c in CAP]},open(D+'/../edl.json','w'),ensure_ascii=False,indent=1)
