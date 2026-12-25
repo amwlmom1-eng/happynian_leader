@@ -40,7 +40,7 @@ R.push(<AbsoluteFill key="bad"><AbsoluteFill style={{background:DARK,opacity:dk}
 // 주변의 말이 하나씩 붙을 때마다 돌이 무거워진다
 {const a=at('p1'),b=end('p1');if(on(a,b)){const h=[T(1964.9),T(1965.75)],w=h.reduce((v,t)=>v+lin(f,t,t+5,0,1,out),0),hit=h.reduce((v,t)=>v+(f>=t&&f<t+9?Math.sin((f-t)*2.2)*(9-f+t)*.9:0),0),n=lin(f,a,a+9);R.push(<AbsoluteFill key="heavy"><AbsoluteFill style={{background:'linear-gradient(250deg,rgba(10,9,14,.78) 8%,rgba(10,9,14,0) 56%)',opacity:n}}/><Stone x={835+hit} y={560+w*14+Math.sin(f/9)*5} size={350+w*52} op={n} rot={4+w*7+lin(f,a,b,0,5)}/></AbsoluteFill>)}}
 // 4 돌에 금이 간다
-{const a=at('d1'),b=end('d1');if(on(a,b)){const c=lin(f,a+8,b,0,1,io);R.push(<AbsoluteFill key="crack" style={{background:DARK}}><Stone x={540+(f>a+8&&f<a+18?Math.sin(f*2.4)*5:0)} y={800} size={lin(f,a,b,780,840)} open={46*c} light={.62*c} rot={lin(f,a,b,4,7)}/></AbsoluteFill>)}}
+{const a=at('d1'),b=end('d1b');if(on(a,b)){const c=lin(f,a+8,b,0,1,io);R.push(<AbsoluteFill key="crack" style={{background:DARK}}><Stone x={540+(f>a+8&&f<a+18?Math.sin(f*2.4)*5:0)} y={800} size={lin(f,a,b,780,840)} open={46*c} light={.62*c} rot={lin(f,a,b,4,7)}/></AbsoluteFill>)}}
 // 얼굴에 남는 따뜻한 빛
 {const a=at('d2'),b=end('d2');if(on(a,b))R.push(<AbsoluteFill key="w1" style={{background:'radial-gradient(90% 60% at 100% 18%,rgba(255,180,100,.5),rgba(255,170,90,0) 70%)',mixBlendMode:'screen',opacity:lin(f,a,a+40,1,.35)}}/>)}
 // 5 기사와 방송: 떠오르다가 한꺼번에 떨어진다
