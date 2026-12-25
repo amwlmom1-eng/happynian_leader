@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill,Easing,Img,getInputProps,interpolate,random,staticFile} from 'remotion';
+import {AbsoluteFill,Easing,Img,interpolate,random,staticFile} from 'remotion';
 import {Shade} from './deco.jsx';
 // 4편 조회수 구성판. 제목이 위 400px을 쓰므로 그림은 그 아래에 둔다. 말하는 얼굴과 그림을 번갈아 보여 준다. 악플이 뭉쳐 검은 돌이 되고, 돌이 열리며 빛이 나온다.
 const o={extrapolateLeft:'clamp',extrapolateRight:'clamp'};
@@ -16,8 +16,8 @@ const Stone=({x,y,size,open=0,light=0,rot=0,op=1,shard=1})=>{const k=size/1000;r
 <div style={{position:'absolute',left:'54%',top:'46%',width:size*(.25+.55*light),height:size*(.25+.55*light),transform:'translate(-50%,-50%)',borderRadius:'50%',opacity:Math.min(1,light*1.6),background:'radial-gradient(circle,#fffdf6 0%,#ffe9bd 30%,rgba(255,190,110,.55) 55%,rgba(255,170,90,0) 72%)'}}/>
 {DIR.map(([dx,dy,w],i)=><Img key={i} src={A(`s${i}.png`)} style={{position:'absolute',width:size,height:size,opacity:shard,transform:`translate(${dx*open*w*k*1.2}px,${dy*open*w*k*1.2}px) rotate(${(i%2?1:-1)*open*.025*w}deg)`}}/>)}</div>};
 const Card=({c})=><div style={{width:560,background:'#f7f5f0',borderRadius:14,padding:14,boxShadow:'0 22px 50px rgba(0,0,0,.5)'}}><Img src={A(c[0])} style={{display:'block',width:532,height:330,objectFit:'cover',objectPosition:'50% 28%',borderRadius:6}}/><div style={{fontFamily:'PreBold',fontSize:25,color:'#77747c',margin:'12px 6px 0'}}>{c[1]}</div><div style={{fontFamily:'PreBlack',fontSize:c[2].length>11?47:54,letterSpacing:-2.5,color:'#17161a',margin:'2px 6px 4px',whiteSpace:'nowrap'}}>{c[2]}</div></div>;
-// 앞 이야기를 정리하는 말. [작은 줄, 큰 줄, 끝 줄, 큰 글씨 크기, 출처]
-const SUM=[['나를 성장시킨 것은','늘 {실패와 비난}','이었다',136],['나를 성장시킨 것은','{실패}였다','',220],['재난을 만났을 때는','{기뻐하라}','',190,'『왜 리더인가』 이나모리 가즈오']][getInputProps().v||0];
+// 앞 이야기를 정리하는 말. [작은 줄, 큰 줄, 끝 줄, 큰 글씨 크기, 책 인용일 때만 출처]
+const SUM=['나를 성장시킨 것은','늘 {실패와 비난}','이었다',136];
 const Sum=({l,grad})=><><div style={{fontFamily:'PreBold',fontSize:68,letterSpacing:-2.5,...l(4)}}>{SUM[0]}</div><div style={{fontFamily:'PreBlack',fontSize:SUM[3],letterSpacing:-SUM[3]*.048,lineHeight:1.16,marginTop:10,...l(8,34)}}>{SUM[1].split(/[{}]/).map((x,i)=>i%2?<span key={i} style={grad}>{x}</span>:x)}{SUM[2]?<><br/>{SUM[2]}</>:null}</div>{SUM[4]?<div style={{fontFamily:'PreBold',fontSize:34,opacity:.7,marginTop:36}}>{SUM[4]}</div>:null}</>;
 export const Art=({f,T,segs,brand,BODY,V})=>{const R=[],on=(a,b)=>f>=a&&f<b,G=`linear-gradient(100deg,${brand})`,grad={backgroundImage:G,WebkitBackgroundClip:'text',backgroundClip:'text',color:'transparent',textShadow:'none',filter:'drop-shadow(0 2px 5px rgba(0,0,0,.6))',paddingRight:'.08em',marginRight:'-.08em'};
 const at=id=>segs.find(s=>s.id===id).from,end=id=>{const s=segs.find(s=>s.id===id);return s.from+s.n};
