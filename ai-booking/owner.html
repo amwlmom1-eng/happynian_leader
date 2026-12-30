@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>예약함</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:20px 16px;color:#2a0c18}
+h1{color:#a80f49;font-size:28px}button,input{font:inherit;min-height:46px;border-radius:10px;border:1px solid #a80f49;padding:0 16px;background:#fff;color:#a80f49}
+.go{background:#a80f49;color:#fff}article{border-top:2px solid #2a0c18;padding:16px 0}pre{white-space:pre-wrap;font:inherit;background:#ffe6ee;padding:12px;border-radius:10px}
+.wait{background:#ffd23f;padding:2px 8px;border-radius:6px}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 200px}
+</style>
+<h1>예약함</h1>
+<form id="login" class="row"><input id="key" type="password" autocomplete="current-password" placeholder="엘쌤 열쇠"><button class="go">열기</button></form>
+<p id="msg" role="status"></p><main id="list"></main>
+<script type="module">
+const $ = (i) => document.getElementById(i);
+const h = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const LABEL = { requested: "승인 대기", confirmed: "확정", declined: "거절", cancelled: "취소" };
+let key = sessionStorage.getItem("key") ?? "";
+async function api(path, body) {
+  const r = await fetch(`/owner/api/${path}`, { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${key}` }, body: body && JSON.stringify(body) });
+  const v = await r.json();
+  if (!r.ok) throw new Error(v.error);
+  return v;
+}
+async function load() {
+  try {
+    const all = await api("bookings");
+    sessionStorage.setItem("key", key); $("login").hidden = true;
+    const order = (b) => (b.status === "requested" ? "0" : "1") + b.date + b.start;
+    $("msg").textContent = all.length ? "" : "아직 들어온 신청이 없습니다.";
+    $("list").replaceChildren(...all.sort((a, b) => order(a).localeCompare(order(b))).map(card));
+  } catch (e) { $("msg").textContent = e.message; $("login").hidden = false; }
+}
+function card(b) {
+  const reply = h("input", { placeholder: "손님에게 한마디(선택)" });
+  const act = (accept) => async () => { try { await api("decide", { code: b.code, accept, reply: reply.value }); await load(); } catch (e) { $("msg").textContent = e.message; } };
+  return h("article", {}, h("b", { textContent: `${b.date} ${b.start}~${b.end} ${b.service} ` }), h("span", { className: b.status === "requested" ? "wait" : "", textContent: LABEL[b.status] }),
+    h("p", { textContent: `${b.name} ${b.phone}${b.memo ? ` / ${b.memo}` : ""}` }),
+    b.status === "requested"
+      ? h("div", { className: "row" }, reply, h("button", { className: "go", textContent: "승인", onclick: act(true) }), h("button", { textContent: "거절", onclick: act(false) }))
+      : h("pre", { textContent: b.message }));
+}
+$("login").onsubmit = (e) => { e.preventDefault(); key = $("key").value.trim(); load(); };
+if (key) load();
+</script></html>

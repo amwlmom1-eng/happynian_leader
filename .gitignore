@@ -24,3 +24,6 @@ st*/
 /ep4*/public/a/*.jpg
 /private/
 /ep4-v4/public/a/s?.png
+# 예약 서버의 실제 매장 정보와 손님 개인정보
+/ai-booking/private/
+/ai-booking/dist/

@@ -2,6 +2,8 @@
 
 이나모리 가즈오를 통해 깨달은 것 시리즈의 쇼츠 제작 프로젝트입니다. 세로 1080x1920, 30fps, [Remotion](https://www.remotion.dev/)으로 만듭니다.
 
+AI 예약 프로그램은 [`ai-booking/`](ai-booking/README.md)에 따로 있습니다.
+
 ## 폴더
 
 | 위치 | 내용 |

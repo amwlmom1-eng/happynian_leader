@@ -1,0 +1,23 @@
+{
+  "sample": true,
+  "name": "해피니언",
+  "designer": "엘쌤",
+  "address": "",
+  "phone": "",
+  "intro": "",
+  "hours": { "0": null, "1": null, "2": ["11:00", "20:00"], "3": ["11:00", "20:00"], "4": ["11:00", "20:00"], "5": ["11:00", "20:00"], "6": ["11:00", "19:00"] },
+  "lunch": ["14:00", "15:00"],
+  "closedDates": [],
+  "blocks": [],
+  "stepMin": 30,
+  "leadMin": 180,
+  "maxDays": 45,
+  "keepDays": 90,
+  "services": [
+    { "id": "cut", "name": "커트", "price": 50000, "minutes": 60, "about": "상담, 샴푸, 스타일링 포함" },
+    { "id": "down-perm", "name": "커트와 다운펌", "price": 80000, "minutes": 90, "about": "뜨는 옆머리와 뒷머리를 눌러 정리" },
+    { "id": "perm", "name": "펌", "price": 150000, "minutes": 180, "about": "모발 상태에 따라 약제와 시간이 달라짐" },
+    { "id": "color", "name": "염색", "price": 130000, "minutes": 150, "about": "탈색은 상담 후 별도 안내" },
+    { "id": "consult", "name": "처음 상담", "price": null, "minutes": 30, "about": "어떤 시술이 맞을지 먼저 정하고 싶은 분" }
+  ]
+}
